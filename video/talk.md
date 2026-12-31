@@ -1,69 +1,25 @@
 # Video talk text
 
-About 4:40 in total.
+**Slide 1.** Hi, my name is Sabiha, and today I'm going to tell you about my deep learning project. My question is simple: when something fails on an aircraft, can a model see it and help the pilot?
 
-## 0:00 Slide 1: Title
+**Slide 2.** So, why is this a problem? A cockpit has many instruments, and sometimes each one looks normal. The pilot must read them together, and that is hard at a busy moment.
 
-Section in the paper: Abstract
+**Slide 3.** This is why we made AURA, our team project. The first version used simple rules, but in this project I tried a model that learns. It only helps, and the pilot still makes the decision.
 
-Hi, my name is Sabiha. Today I am going to tell you about my deep learning project. It starts with one question. When something fails on an aircraft, can a model understand it from the instruments and tell the pilot what to do?
+**Slide 4.** Let me give you an example. Here, the speed tube is blocked. The black line goes down, so the pilot thinks the aircraft is slow, but the blue line shows that it is really going faster.
 
-## 0:25 Slide 2: The problem
+**Slide 5.** So I wanted to test this idea, as a proof of concept.
 
-Section in the paper: Introduction
+**Slide 6.** First, I needed data, but I could not find a dataset for this. So I made 800 flights in a simulator and started a failure in most of them. I used 560 flights for training, and I tested on flights that the model never saw.
 
-Alerts usually start when one value passes a limit. But in some failures, each value looks normal on its own. The pilot must read them together, at a busy moment. In 2001, on Air Transat Flight 236, a fuel leak was recognized too late, and both engines stopped.
+**Slide 7.** Now, the deep learning part. My main model is a 1D-CNN. The input is the last 30 seconds of the instruments. The model has three convolution layers. They slide over time and look for patterns, for example, one speed goes down while the other goes up. I used dilation, so the last layer can see almost the whole window. At the end there are two heads: one gives the flight phase, and the other gives the failure. I trained it with cross-entropy loss and the AdamW optimizer for 8 epochs. The second model uses three of these CNNs with gradient boosting, and it learns the result of each action.
 
-## 0:50 Slide 3: AURA
+**Slide 8.** And what happened? The simple rules got 0.50, but my CNN got 0.90. I also tried a GRU and an LSTM, and they got 0.88. But the CNN gave fewer false alarms, only one in 20 hours. It was not perfect: in bad weather gradient boosting was better, and slow altimeter drift was hard to find.
 
-Section in the paper: Introduction, Acknowledgment
+**Slide 9.** Then I changed the model to see what matters. A shorter or longer window gave almost the same score. But when I added three times more noise, the CNN got 0.83, and gradient boosting fell to 0.70.
 
-AURA is a cockpit interface that we developed as a team. The first version used hand-written rules. In this project, I tested a learning model instead. It only gives recommendations. The pilot makes the decision.
+**Slide 10.** Now let me show you. Here the engine stops, and the model sees it in one second. And here the speed reading fails, and this time it needs about 25 seconds.
 
-## 1:10 Slide 4: Example
+**Slide 11.** After that, I tested the second model on 500 new flights. Without help, 79 flights were lost, but the model saved all of them. To be honest, a simple rule did the same. Also, one of my checks failed, and I explain this in the paper.
 
-Section in the paper: Introduction
-
-For example, the tube that measures speed is blocked. The instrument says we are slowing down, but the aircraft is speeding up. You see this only if you read both values.
-
-## 1:25 Slide 5: Proof of concept
-
-Section in the paper: Introduction (contributions)
-
-This is a proof of concept, not a product. It has three contributions: a dataset with both flight phase and failure labels, a model that recognizes both, with measured confidence, and a second model that recommends one of six pilot actions.
-
-## 1:50 Slide 6: Data
-
-Section in the paper: Data
-
-I could not find an open dataset with both labels. So I generated 800 flights in the JSBSim simulator and started a failure in most of them. I used 560 for training, 120 for validation, and 120 for testing. I also made 150 flights with severe weather.
-
-## 2:15 Slide 7: Method
-
-Section in the paper: Method
-
-The first model looks at the last 30 seconds and gives the phase and the failure. The second looks at the last 60 seconds. To train it, I split the same flight into six branches, one for each action, and recorded how each one ended.
-
-## 2:40 Slide 8: Result 1: What is wrong?
-
-Section in the paper: Failure Recognition, Tables I and II, Fig. 2
-
-The hand-written rules scored 0.50 and missed 39 of 94 failures. The best single model is the 1D-CNN, with about 0.90. Gradient boosting is close, but it gives more than two false alarms per hour. The 1D-CNN gives one in 20 hours. In severe weather, gradient boosting is better, and both give many false alarms. Slow altimeter drift is the hardest failure. The model recognized only 16 percent of it.
-
-## 3:15 Slide 9: Demo
-
-Section in the paper: Failure Recognition
-
-Here, an engine stops. The model notices it in one second. Here, the speed reading fails. This takes about 25 seconds. If the model is not sure, it stays silent.
-
-## 3:45 Slide 10: Result 2: What should the pilot do?
-
-Section in the paper: Action Recommendation, What Did Not Work, Table IV
-
-I tested the second model on 500 new flights. Without a recommendation, 79 flights were lost. The model saved all of them, but a simple rule did the same. The model is better only in the average penalty. One check did not pass. I trained a model on shuffled outcomes. It was supposed to fail, but it saved 23 of 52 flights.
-
-## 4:20 Slide 11: Conclusion
-
-Section in the paper: Discussion, Conclusion
-
-The idea is promising in simulation, but it is not ready for real flights. No pilots tested it. The next step is a hybrid dataset, with simulation and real flight data. Thank you for watching.
+**Slide 12.** So, the idea works in simulation, but it is not ready for real flights. The next step is to use real flight data and to ask pilots what they think. Thank you for watching.
