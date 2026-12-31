@@ -32,8 +32,10 @@ def main():
         out.append(dict(name=FAILURES[c], flight=int(f), t0=29, x={k: np.round(d["x"][idx[29:], CHANNELS.index(k)].astype(float), 3 if "cmd" in k or k == "throttle" else 0).tolist() for k in SHOW},
                         phase=d["phase"][idx[29:]].tolist(), fail=d["fail"][idx[29:]].tolist(), pp=P.argmax(1).tolist(), pc=np.round(P.max(1).astype(float), 2).tolist(), P=np.round(A.astype(float), 2).tolist()))
     (ROOT / "demo").mkdir(exist_ok=True)
-    html = (ROOT / "src" / "demo_template.html").read_text(encoding="utf8").replace("__DATA__", json.dumps(dict(flights=out, phases=PHASES, fails=FAILURES, thr=THRESH, show=SHOW)))
-    (ROOT / "demo" / "demo.html").write_text(html, encoding="utf8"); print("demo/demo.html yazıldı:", len(html) // 1024, "KB")
+    data = json.dumps(dict(flights=out, phases=PHASES, fails=FAILURES, thr=THRESH, show=SHOW))
+    for src, dst in (("demo_template.html", "demo.html"), ("demo_template_en.html", "demo_en.html")):
+        html = (ROOT / "src" / src).read_text(encoding="utf8").replace("__DATA__", data)
+        (ROOT / "demo" / dst).write_text(html, encoding="utf8"); print(f"demo/{dst} yazıldı:", len(html) // 1024, "KB")
 
 
 if __name__ == "__main__": main()

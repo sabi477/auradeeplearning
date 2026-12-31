@@ -6,7 +6,7 @@ Simülasyonda bir kavram kanıtı (proof of concept). İki model var:
 1. **Tanıma modeli:** son 30 saniyelik 23 göstergeye bakar, uçuş aşamasını ve arızayı tahmin eder (1D-CNN).
 2. **Öneri modeli:** son 60 saniyeye bakar, altı pilot hareketinin sonucunu tahmin eder ve birini önerir (3 adet 1D-CNN ile karar ağaçlarının ortalaması).
 
-`report/` içinde rapordaki tablolar ve şekiller var. Demo: `demo/demo.html` (tarayıcıda açın, internet gerekmez; yalnızca tanıma modelini gösterir).
+`report/` içinde rapordaki tablolar ve şekiller var. Demo: `demo/demo_en.html` (İngilizce) ve `demo/demo.html` (Türkçe). Tarayıcıda açın, internet gerekmez (yalnızca tanıma modelini gösterir).
 
 ## Hızlı kontrol (birkaç dakika)
 
@@ -46,7 +46,7 @@ FLIGHTS=60 SHIFT=15 EPOCHS=1 ./run_all.sh   # tanıma modeli, kısa deneme (say�
 | `src/kontrol.py` | Hızlı kontrol |
 | `PROTOKOL.md`, `SONUC_v3.md` | Önceden yazılan ölçütler; sonuçlar ve sınırlar |
 | `results/` | `reference_*` ve `v3_*`: raporda kullanılan koşuların sayıları |
-| `video/` | Videonun slaytları ve konuşma metni |
+| `video/` | Videonun slaytları ve konuşma metni (İngilizce) |
 
 ## Veri
 
