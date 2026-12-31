@@ -1,0 +1,14 @@
+{
+ "test3": {
+  "faulty": 375,
+  "before_failure": 8,
+  "pitot_delay_median": 36.80000000000837,
+  "pitot_delay_p90": 88.20000000002004
+ },
+ "shift3": {
+  "faulty": 225,
+  "before_failure": 4,
+  "pitot_delay_median": 42.50000000000966,
+  "pitot_delay_p90": 78.01999999999865
+ }
+}

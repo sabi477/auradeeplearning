@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Uçakta arıza var. Model fark eder mi?</title>
+<style>
+:root{--cream:#f5f3dc;--blue:#0a6fe0;--ink:#0f1a22;--mut:#5f6157;--off:#85846f;--red:#d8341d;--green:#14663f;--amb:#7d5200}
+*{box-sizing:border-box}html{background:var(--cream)}body{margin:0;background:linear-gradient(var(--blue) 900px,var(--cream) 900px);color:var(--ink);font:500 15px/1.45 "Helvetica Neue",Inter,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}p{margin:0}
+header{color:var(--cream);padding:20px clamp(18px,3vw,40px) 44px;max-width:1360px;margin:auto}.top{display:flex;justify-content:space-between;gap:16px;font-size:13.5px}
+h1{font-size:clamp(38px,7.1vw,98px);line-height:.98;letter-spacing:-.045em;font-weight:500;margin:52px 0 26px;text-wrap:balance}header p{font-size:18px;font-weight:400;max-width:620px}
+main{background:var(--cream);border-radius:clamp(30px,5vw,68px) clamp(30px,5vw,68px) 0 0;padding:40px 0 50px}.in{max-width:1360px;margin:auto;padding:0 clamp(18px,3vw,40px)}
+.row{border-top:1px solid var(--ink);padding:12px 0 34px;display:grid;grid-template-columns:minmax(270px,1fr) 2.1fr;gap:12px 40px}.row>*{min-width:0}.lab{font-size:13.5px}.lab span{color:var(--mut);margin-left:22px;font-weight:400}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+#pick{display:flex;flex-direction:column;align-items:flex-start;margin-top:8px}#pick button{padding:2px 0;font-size:25px;line-height:1.2;letter-spacing:-.03em;color:var(--off);text-align:left}#pick button:hover{color:#4c4d43}#pick button[aria-pressed=true]{color:var(--ink)}
+svg.ch{display:block;width:100%}svg text{font-family:inherit}#plane{max-height:350px;margin:4px 0 12px}#plane path,#plane circle{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}#plane .d{stroke-width:.7}#plane .dots{stroke-dasharray:3 7}#plane .body{fill:var(--cream)}
+#plane .hit{stroke:var(--red);stroke-width:2.2;stroke-dasharray:4 4}#plane.on .hit{fill:var(--red);stroke-dasharray:none}#plane .hit.ln{stroke-width:5}#plane.on .hit.ln{fill:none;stroke-width:8}#plane #lead circle{stroke:var(--red)}
+#story{font-size:19px;line-height:1.35;letter-spacing:-.015em;max-width:33em}
+.fly{background:var(--blue);color:var(--cream);border-radius:30px;padding:18px 24px 16px}.ctl{display:flex;gap:10px;align-items:center;margin-top:10px}.ctl button{border-radius:99px;padding:9px 18px;white-space:nowrap;border:1px solid var(--cream)}#play{background:var(--cream);color:var(--ink);min-width:96px}.fly button:focus-visible,.fly input:focus-visible{outline-color:#fff}.ctl input{flex:1;min-width:80px;accent-color:var(--cream)}#clk{min-width:92px;text-align:right;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;padding:24px 0 18px}.two>div{border-top:1px solid var(--ink);padding-top:9px;min-width:0}.val{font-size:clamp(27px,3.3vw,44px);line-height:1.08;letter-spacing:-.04em;margin:5px 0 10px}.sm{font-size:14px;color:var(--mut);font-weight:400}.sm b{color:var(--ink);font-weight:600}
+.meter{height:8px;background:#dcdac0;border-radius:9px;position:relative;margin:11px 0 8px}.meter u{display:block;height:100%;border-radius:9px;background:var(--blue)}.meter i{position:absolute;left:80%;top:-5px;height:18px;border-left:2px solid var(--ink)}#mt{min-height:41px}
+#ver{color:#fff;font-size:21px;letter-spacing:-.02em;border-radius:28px;padding:13px 26px;margin-bottom:38px}.key{display:inline-block;width:18px;height:3px;vertical-align:middle;margin:0 6px 0 0}.key:not(:first-child){margin-left:16px}
+#why{font-size:21px;line-height:1.3;letter-spacing:-.02em;margin-top:8px}summary{cursor:pointer}#all{max-width:600px;margin-top:10px}.r{display:grid;grid-template-columns:200px 1fr 48px;gap:8px;font-size:14px;align-items:center;margin:5px 0}.r div{height:7px;background:#dcdac0}.r u{display:block;height:100%;background:var(--blue)}.r span:last-child{text-align:right}
+@media(max-width:820px){.row{grid-template-columns:minmax(0,1fr)}h1{margin-top:34px}#pick{flex-flow:row wrap;gap:2px 16px}#pick button{font-size:20px;padding:4px 0}.fly{border-radius:22px;padding:14px}.ctl{flex-wrap:wrap}.ctl input{order:5;flex-basis:100%}#clk{margin-left:auto}.two{grid-template-columns:minmax(0,1fr);gap:20px}#ver{font-size:18px;padding:13px 18px}.r{grid-template-columns:130px 1fr 44px}}
+@media(prefers-reduced-motion:no-preference){#ver{transition:background-color .35s}.val,#pick button{transition:color .25s}.part{transition:fill .3s}.meter u{transition:width .18s linear}h1,header p{animation:up .7s cubic-bezier(.2,.8,.2,1) both}header p{animation-delay:.12s}
+.draw polyline{stroke-dasharray:1;animation:draw 1s cubic-bezier(.5,0,.2,1) both}.bump{animation:bump .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes bump{from{opacity:.2;transform:translateY(7px)}}}
+</style></head><body>
+<header><div class="top"><span>Uçuşta arıza tanıma</span><span>Derin öğrenme dönem projesi</span></div><h1>Uçakta arıza var. Model fark eder mi?</h1><p>Simülatörde bir uçuş oynatıp arıza çıkarıyoruz ama modele söylemiyoruz. Model yalnızca son 30 saniyenin gösterge değerlerini görüyor.</p></header>
+<main><div class="in">
+<div class="row"><div><p class="lab">1<span>Bir durum seç</span></p><div id="pick"></div></div><div><p class="lab">Şekil 1<span id="cap"></span></p><svg class="ch" id="plane" viewBox="40 0 720 360" role="img" aria-label="Uçağın üstten çizimi, etkilenen parça işaretli"><g>
+<path d="M455 158 L306 20 Q297 11 284 14 L270 19 L338 158"/><path d="M345 150 L306 70 M372 150 L330 62" class="d"/><path id="tankL" class="part" d="M432 154 L382 108 L334 108 L353 154Z"/><path id="iceL" class="part ln" d="M455 158 L306 20 Q297 11 284 14"/>
+<path id="ailL" class="part" d="M270 19 L298 76 L309 73 L282 16Z"/><path id="engL" class="part body" d="M368 84 Q366 97 368 110 L426 112 Q440 110 440 97 Q440 84 426 82Z"/><path d="M426 82 Q420 97 426 112 M368 84 L352 91 V103 L368 110" class="d"/>
+<path d="M172 168 L104 98 Q98 92 88 95 L78 99 L112 169"/><path id="eleL" class="part" d="M78 99 L112 169 L124 169 L89 95Z"/></g><g transform="matrix(1 0 0 -1 0 360)">
+<path d="M455 158 L306 20 Q297 11 284 14 L270 19 L338 158"/><path d="M345 150 L306 70 M372 150 L330 62" class="d"/><path id="tankR" class="part" d="M432 154 L382 108 L334 108 L353 154Z"/><path id="iceR" class="part ln" d="M455 158 L306 20 Q297 11 284 14"/>
+<path id="ailR" class="part" d="M270 19 L298 76 L309 73 L282 16Z"/><path id="engR" class="part body" d="M368 84 Q366 97 368 110 L426 112 Q440 110 440 97 Q440 84 426 82Z"/><path d="M426 82 Q420 97 426 112 M368 84 L352 91 V103 L368 110" class="d"/>
+<path d="M172 168 L104 98 Q98 92 88 95 L78 99 L112 169"/><path id="eleR" class="part" d="M78 99 L112 169 L124 169 L89 95Z"/></g>
+<path class="body" d="M66 180 Q92 166 170 162 L600 157 Q668 158 704 180 Q668 202 600 203 L170 198 Q92 194 66 180Z"/><path d="M646 164 Q662 180 646 196 M660 166 Q676 180 660 194 M653 180 H669" class="d"/><path d="M200 168 H610 M200 192 H610" class="d dots"/>
+<path d="M100 180 H178"/><path id="rud" class="part" d="M64 180 L104 175 V185Z"/><circle id="alt" class="part" cx="585" cy="180" r="8"/><path id="pit" class="part" d="M690 172 L724 172 L724 176 L694 176Z"/><g id="lead"></g></svg><p id="story"></p></div></div>
+<p class="lab" style="border-top:1px solid;padding:12px 0">2<span>Uçuşu izle ve karşılaştır</span></p>
+<div class="fly"><p style="font-size:14px;font-weight:400">Uçağın yüksekliği. Yuvarlak nokta uçağın şu anki yeri.</p><svg class="ch" id="map" viewBox="0 0 1080 190" role="img" aria-label="Uçuşun irtifa profili"></svg><div class="ctl"><button id="play">Oynat</button><button id="jump"></button><input id="t" type="range" min="0" aria-label="Uçuş zamanı"><span id="clk"></span></div></div>
+<div class="two"><div><p class="sm">Gerçekte olan (bunu biz biliyoruz)</p><p class="val" id="tr"></p><p class="sm">Uçak şu an: <b id="tp"></b></p></div><div><p class="sm">Modelin söylediği</p><p class="val" id="pr"></p><p class="sm">Uçak şu an: <b id="pp"></b></p><div class="meter"><u id="m"></u><i></i></div><p class="sm" id="mt"></p></div></div>
+<div id="ver" role="status"></div>
+<div class="row"><div><p class="lab">3<span>Göstergelerde ne değişiyor?</span></p><p id="why"></p></div><div><p class="sm" id="leg" style="margin-bottom:10px"></p><svg class="ch" id="sig" viewBox="0 0 1080 200" role="img" aria-label="İlgili gösterge değerleri"></svg></div></div>
+<details><summary>Teknik ayrıntı: tüm olasılıklar</summary><p class="sm" style="margin-top:10px;max-width:75ch">Test kümesinden simülasyon uçuşu, 3 adet 1D-CNN topluluğu, kalibre edilmiş olasılık. Eşik 0,80: altında model konuşmaz, kural tabanlı uyarılara dönülür. Oynatma gerçek zamandan yaklaşık 14 kat hızlıdır.</p><div id="all"></div></details>
+</div></main>
+<script>
+const D=__DATA__,$=i=>document.getElementById(i);
+const PH={taxi:'yerde ilerliyor',takeoff:'kalkıyor',initial_climb:'ilk tırmanış',climb:'tırmanıyor',cruise:'düz uçuyor',descent:'alçalıyor',approach:'piste yaklaşıyor',landing:'iniyor'},
+PS={taxi:'',takeoff:'',initial_climb:'',climb:'Tırmanış',cruise:'Düz uçuş',descent:'Alçalma',approach:'Yaklaşma',landing:''};
+// ad, hikâye, göstergede görülen, [kanal, etiket] çiftleri
+const S={nominal:['Sorunsuz uçuş','Hiç arıza yok. Burada modelden beklenen, boş yere alarm vermemesi.','Sorunsuz uçuşta gösterge hızı ve yer hızı uçuş boyunca düzenli değişir.',[['cas_kt','Gösterge hızı (knot)'],['gs_kt','Yer hızı (knot)']]],
+engine_out:['Motor durdu','İki motordan biri tamamen duruyor. Uçak tek motorla uçmaya devam ediyor.','Motorlardan birinin devri aniden düşüyor, diğeri çalışmayı sürdürüyor.',[['n1_l','Sol motor devri (%)'],['n1_r','Sağ motor devri (%)']]],
+thrust_loss:['Motor güç kaybetti','Bir motor çalışıyor ama olması gerekenden az güç üretiyor. Tam durmadan daha zor fark edilir.','İki motora aynı komut gidiyor ama devirleri birbirinden ayrılıyor.',[['n1_l','Sol motor devri (%)'],['n1_r','Sağ motor devri (%)']]],
+fuel_leak:['Yakıt sızıyor','Kanattaki depolardan biri yakıt kaçırıyor. Başta fark çok küçük, zamanla büyüyor.','Bir depodaki yakıt diğerinden hızlı azalıyor.',[['fuel_l_lb','Sol depo (libre)'],['fuel_r_lb','Sağ depo (libre)']]],
+pitot_block:['Hız göstergesi bozuldu','Uçağın hızını ölçen boru (pitot tüpü) tıkanıyor. Pilotun gördüğü hız artık yanlış.','Gösterge hızı ile yerden ölçülen hız birbiriyle uyuşmamaya başlıyor.',[['cas_kt','Gösterge hızı (knot)'],['gs_kt','Yer hızı (knot)']]],
+altimeter_drift:['Yükseklik göstergesi kayıyor','Yükseklik göstergesi yavaş yavaş yanlış göstermeye başlıyor. Modelin en zorlandığı arıza bu.','Kayma çok yavaş olduğu için grafikte neredeyse görünmüyor. Yere yakınken ikinci bir ölçüm (radyo altimetre, en fazla 2500 ft) karşılaştırma imkânı veriyor.',[['alt_ft','Yükseklik göstergesi (ft)'],['radalt_ft','Yere uzaklık ölçümü (ft)']]],
+icing:['Kanat buzlanıyor','Kanatta buz birikiyor: uçak daha zor havada kalıyor ve daha çok direnç görüyor.','Aynı hızı korumak için daha çok motor gücü gerekiyor.',[['throttle','Gaz kolu (0 ile 1 arası)']]],
+hydraulic_degraded:['Kumandalar zayıfladı','Kanat ve kuyruktaki hareketli yüzeyler komutlara zayıf ve geç cevap veriyor.','Aynı hareketi yaptırmak için daha büyük kumanda gerekiyor.',[['elev_cmd','Yükseliş ve alçalış kumandası (-1 ile 1)']]],
+rudder_runaway:['Dümen bir yana kaydı','Kuyruktaki dümen kendi kendine bir yana kayıyor ve uçağı yana çekiyor.','Uçağı düz tutmak için dümene sürekli ters kumanda veriliyor.',[['rud_cmd','Dümen kumandası (-1 ile 1)']]]};
+const ORDER=['engine_out','pitot_block','fuel_leak','thrust_loss','icing','hydraulic_degraded','rudder_runaway','altimeter_drift','nominal'],NM=i=>i?S[D.fails[i]][0]:'Sorun yok';
+let F,k=0,timer=0,on=-1,N=0,det=-1;const X=j=>j/(N-1)*1080,clk=s=>Math.floor(s/60)+' dk '+String(s%60).padStart(2,'0')+' sn',top1=j=>{const p=F.P[j],b=p.indexOf(Math.max(...p));return[b,p[b]]};
+function dur(s){return s<60?s+' saniye':Math.floor(s/60)+' dakika'+(s%60?' '+s%60+' saniye':'')}
+function line(v,a,b,y0,y1,c,w){let s='';for(let j=0;j<N;j+=2)s+=X(j).toFixed(1)+','+(y1-(v[j]-a)/((b-a)||1)*(y1-y0)).toFixed(1)+' ';return`<polyline pathLength="1" points="${s}" fill="none" stroke="${c}" stroke-width="${w}"/>`}
+function again(i,c){const e=$(i);e.classList.remove(c);void e.getBoundingClientRect();e.classList.add(c)}
+function set(i,v){if($(i).textContent!=v){$(i).textContent=v;again(i,'bump')}}
+function load(name){stop();F=D.flights.find(f=>f.name==name);N=F.phase.length;on=F.fail.findIndex(v=>v>0);det=-1;
+if(on>=0)for(let j=on,r=0;j<N;j++){const[b,c]=top1(j);r=(b==F.fail[on]&&c>=D.thr)?r+1:0;if(r==5){det=j-4;break}}
+const s=S[name];$('story').textContent=s[1];$('why').textContent=s[2];$('t').max=N-1;$('jump').textContent=on>=0?'Arıza anına git':'Baştan oynat';
+document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==name));
+const A=F.x.alt_ft,mx=Math.max(...A);let h='';for(let a=0,j=1;j<=N;j++)if(j==N||F.phase[j]!=F.phase[a]){const n=PS[D.phases[F.phase[a]]];h+=`<rect x="${X(a)}" y="0" width="${X(Math.min(j,N-1))-X(a)}" height="190" fill="${F.phase[a]%2?'#ffffff17':'none'}"/>`;if(n)h+=`<text x="${(X(a)+X(j))/2}" y="184" text-anchor="middle" font-size="14" fill="#f5f3dc">${n}</text>`;a=j}
+h+=line(A,0,mx,30,162,'#f5f3dc',3);const mark=(y)=>on>=0?`<line x1="${X(on)}" x2="${X(on)}" y1="${y}" y2="${y?162:200}" stroke="${y?'#ffd84a':'#d8341d'}" stroke-width="2" stroke-dasharray="5 4"/>`:'';
+if(on>=0){const r=X(on)>800;h+=mark(20)+`<text x="${X(on)+(r?-6:6)}" y="16" text-anchor="${r?'end':'start'}" font-size="15" font-weight="600" fill="#ffd84a">Arıza burada başlıyor</text>`}
+h+=`<g id="pl"><circle r="10" fill="#f5f3dc" stroke="#0f1a22" stroke-width="2.5"/></g>`;$('map').innerHTML=h;again('map','draw');again('sig','draw');
+const v=s[3].map(c=>F.x[c[0]]),lo=Math.min(...v.map(a=>Math.min(...a))),hi=Math.max(...v.map(a=>Math.max(...a))),C=['#0f1a22','#0a6fe0'];
+$('sig').innerHTML=v.map((a,i)=>line(a,lo,hi,10,190,C[i],2.4)).join('')+mark(0)+'<line id="cur" y1="0" y2="200" stroke="#0f1a22" stroke-width="1.5"/>';
+$('leg').innerHTML=s[3].map((c,i)=>`<span class="key" style="background:${C[i]}"></span>${c[1]}`).join('')+(on>=0?'<span class="key" style="background:#d8341d"></span>Arızanın başladığı an':'');
+part(name);k=0;draw()}
+function draw(){const[b,c]=top1(k),t=F.fail[k],sure=c>=D.thr,A=F.x.alt_ft;$('t').value=k;$('clk').textContent=clk(k+F.t0);
+$('pl').setAttribute('transform',`translate(${X(k)},${162-A[k]/Math.max(...A)*132})`);$('cur').setAttribute('x1',X(k));$('cur').setAttribute('x2',X(k));
+$('plane').classList.toggle('on',t>0);set('tr',NM(t));$('tr').style.color=t?'var(--red)':'';$('tp').textContent=PH[D.phases[F.phase[k]]];$('pp').textContent=PH[D.phases[F.pp[k]]];
+set('pr',sure?NM(b):'Emin değilim');$('pr').style.color=!sure?'var(--amb)':b?'var(--red)':'';$('m').style.width=c*100+'%';
+$('mt').textContent=`Ne kadar emin: %${Math.round(c*100)}. `+(sure?'Çizginin (%80) üstünde, söylediği dikkate alınır.':`En güçlü tahmini "${NM(b)}" ama %80 altında kaldığı için karar vermez, uçağın normal uyarılarına bırakır.`);
+let m,col;if(!sure){m='Model emin değil, bu yüzden susuyor.';col='--amb'}else if(b==t){m=t?`Doğru bildi. ${det>=0&&k>=det?`Arıza başladıktan ${dur(det-on)} sonra fark etti.`:''}`:'Doğru: sorun yok ve model boş yere alarm vermiyor.';col='--green'}
+else if(t&&!b){m=`Model henüz fark etmedi. Arıza ${dur(k-on)} önce başladı.`;col='--red'}else{m='Model yanıldı.';col='--red'}$('ver').textContent=m;$('ver').style.background=`var(${col})`;
+$('all').innerHTML=F.P[k].map((v,i)=>`<div class="r"><span>${NM(i)}</span><div><u style="width:${v*100}%"></u></div><span>%${Math.round(v*100)}</span></div>`).join('')}
+// Etkilenen parça. Taraf veriden okunur: arızadan sonra hangi değer daha düşükse o.
+function part(n){const low=(a,b)=>{let d=0;for(let j=on+20;j<N;j++)d+=F.x[a][j]-F.x[b][j];return d<0?'L':'R'},sd=z=>z=='L'?'sol':'sağ';let ids=[],c='Uçağın üstten görünüşü';
+if(n=='engine_out'||n=='thrust_loss'){const z=low('n1_l','n1_r');ids=['eng'+z];c=sd(z)+' motor'}else if(n=='fuel_leak'){const z=low('fuel_l_lb','fuel_r_lb');ids=['tank'+z];c=sd(z)+' kanattaki yakıt deposu'}
+else if(n=='pitot_block'){ids=['pit'];c='burundaki hız ölçme borusu'}else if(n=='altimeter_drift'){ids=['alt'];c='yükseklik ölçümü'}else if(n=='icing'){ids=['iceL','iceR'];c='kanatların ön kenarı'}
+else if(n=='hydraulic_degraded'){ids=['ailL','ailR','eleL','eleR'];c='kanat ve kuyruktaki hareketli yüzeyler'}else if(n=='rudder_runaway'){ids=['rud'];c='kuyruktaki dümen'}
+document.querySelectorAll('#plane .part').forEach(e=>e.classList.toggle('hit',ids.includes(e.id)));$('cap').textContent=ids.length?'Etkilenen yer: '+c+'. Arıza başlayınca kırmızıya döner.':c;
+const p={pitot_block:710,rudder_runaway:86,altimeter_drift:585}[n];$('lead').innerHTML=p?`<circle cx="${p}" cy="${n=='pitot_block'?174:180}" r="30"/>`:''}
+function stop(){clearInterval(timer);timer=0;$('play').textContent='Oynat'}
+$('play').onclick=()=>{if(timer)return stop();if(k>=N-1)k=0;$('play').textContent='Durdur';timer=setInterval(()=>{if(k>=N-1)return stop();k++;draw()},70)};
+$('jump').onclick=()=>{stop();k=on>=0?Math.max(on-10,0):0;draw();$('play').click()};$('t').oninput=e=>{stop();k=+e.target.value;draw()};
+ORDER.filter(n=>D.flights.some(f=>f.name==n)).forEach(n=>{const b=document.createElement('button');b.textContent=S[n][0];b.dataset.n=n;b.onclick=()=>load(n);$('pick').append(b)});load('engine_out');
+</script></body></html>
